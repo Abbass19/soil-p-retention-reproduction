@@ -5,7 +5,8 @@ set -e
 # R packages (binary builds from Posit Package Manager, preconfigured in the rocker image)
 Rscript -e 'install.packages(c(
   "renv", "data.table", "ggplot2", "quantregForest", "randomForest", "rsample",
-  "Metrics", "here", "caret", "rpart", "earth", "gbm", "readxl", "VeryLargeIntegers"
+  "Metrics", "here", "caret", "rpart", "earth", "gbm", "readxl", "VeryLargeIntegers",
+  "ranger", "xgboost", "lightgbm", "Cubist", "kernlab", "officer", "flextable"
 ))'
 
 # ie2misc is used by the original script; it may be archived on CRAN, so do not fail on it

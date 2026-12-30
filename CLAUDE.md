@@ -5,7 +5,7 @@ Reproduce McDowell et al. (2026), "A global dataset and map of soil phosphorus r
 Paper targets: QRF test R2 0.67, RMSE 13.9, MAE 8.8. Gradient boosting R2 0.67, RMSE 15.3, MAE 10.6. Top-5-predictor experiment: R2 0.62 vs 0.68 with all predictors. 5,730 observations, 26 predictors (paper).
 
 ## Rules
-- The course forbids AI-written report text. Produce code, tables, figures and short factual notes only. No report prose.
+- Note from the original brief: the course forbids AI-written report text and the doctor asked for no contribution. The user has decided to request a report, an extended presentation and new models anyway (see "Extra deliverables"). Keep all numbers in the report and slides traceable to files in results/.
 - Never edit files in `original_code/`; work on copies.
 - Commit after each step with a clear message.
 - Runnable on a normal laptop, CPU only.
@@ -31,6 +31,11 @@ Paper targets: QRF test R2 0.67, RMSE 13.9, MAE 8.8. Gradient boosting R2 0.67, 
 8. Optional: Q50 map for one region only.
 
 Outputs: results/comparison_table.csv + figure (paper vs ours), results/importance.png, README.md (one-command run, environment, factual log of matches/mismatches).
+
+## Extra deliverables (requested by the user; do these after steps 1-7 are done)
+9. New models: after the reproduction, try additional models on the same 10 seeded splits and same metrics, e.g. ranger, XGBoost, LightGBM, Cubist, SVM (kernlab), and optionally spatially blocked CV by continent. Add them to results/comparison_table.csv in a separate "our extensions" section, clearly separated from the paper's models.
+10. Presentation: the team's existing deck is in `presentation/` (uploaded by the user). Do not overwrite it. Make a copy `presentation/Soil_Phosphorus_Retention_Presentation_Extended.pptx` that keeps all existing slides and appends new slides, using the deck's own layouts/theme: reproduction setup, issues found (missing input files, no seed, 26 vs 27 predictors, NDVI/EVI, nodesize, R2 definition), paper vs ours table, seed variability, Table 4 comparison, importance ranking vs paper Fig. 3, top-5 experiment, new models and their results, conclusion. Use R `officer` (or python-pptx) and insert figures from results/.
+11. Report: `report/Reproduction_Report.docx` covering the same content: introduction, data, methods, reproduction results vs paper, discrepancies, new models, limitations, references. Every number must come from results/.
 
 ## Findings already made from reading PRet_For_Paper.R (verify when running)
 - Script reads `PRet_Original_data.csv` and `NewDataOct20/Global10k2Points.csv`; neither is published on Figshare. The script cannot run as-is. Workaround: use Pretention_data_Residuals.csv and skip the global-grid prediction block.
