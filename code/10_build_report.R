@@ -14,7 +14,7 @@ doc <- docx_set_paragraph_style(doc, "Titre2", "heading 2", fp_p = fp_par(paddin
 ctr <- function(t, s, b = FALSE, col = "black", top = 0) doc <<- body_add_fpar(doc, fpar(ftext(t, fp_text(font.family = if (b) "Cambria" else "Calibri", font.size = s, bold = b, color = col)), fp_p = fp_par(text.align = "center", padding.top = top, padding.bottom = 6)))
 
 # ---- title page
-ctr("AI4EO Course Project  |  GeoAI in Agriculture", 12, col = "#A9561E", top = 130)
+ctr("AI4EO Course Project", 12, col = "#A9561E", top = 130)
 ctr("Reproducing a global map model of soil phosphorus retention", 27, TRUE, GREEN, 16)
 ctr("A rerun of the published code and data of McDowell et al. (2026), Scientific Data 13, 1289, with additional models", 13, top = 8)
 ctr("Hazar Kais   |   Nada Al Jajieh   |   Abbas Zahereddine", 14, TRUE, top = 70)
