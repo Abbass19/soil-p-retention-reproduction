@@ -120,7 +120,9 @@ Splits: `rsample::initial_split(prop = 0.7, strata = CONTINENT)`, seeds 1-10 (`c
 
 ### Models (`code/03_paper_models.R`)
 - QRF: R2 0.671, RMSE 13.78, MAE 8.53. Paper: 0.67, 13.9, 8.8.
-- CART, MARS and boosted trees with defaults have lower R2 than Table 4. CART and boosted trees also have lower or similar R2 to Table 4 only when made larger (cp 0.001; 500 trees, depth 6).
+- CART, MARS and boosted trees with defaults: R2 0.436, 0.516, 0.512. Table 4: 0.54, 0.55, 0.67. Not reproduced.
+- With larger settings (our guess), CART (cp 0.001) reaches R2 0.546 and boosted trees (500 trees, depth 6) 0.659, but with lower RMSE than Table 4 (16.3 and 13.9 against 18.2 and 15.3).
+- Consistency check of Table 4 (`results/table4_consistency.csv`): R2 and RMSE together imply the spread (SD) of the test values, RMSE / sqrt(1 - R2). CART, MARS and boosted trees imply about 27, QRF about 24. The SD in our test sets is about 24. This may mean the QRF row comes from different test data than the other three; the paper does not say.
 - Random forest with defaults (no score in the paper): R2 0.696, RMSE 13.17, MAE 8.88.
 
 ### Importance and top 5 (`code/05_importance_top5.R`)

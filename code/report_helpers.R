@@ -20,6 +20,7 @@ GAP <- function() doc <<- body_add_fpar(doc, fpar(ftext("", sz(5))))
 CAP <- function(kind, t, keep) doc <<- body_add_fpar(doc, fpar(ftext(paste0(kind, ". "), sz(10, bold = TRUE, color = GREEN)), ftext(t, sz(10)),
   fp_p = fp_par(padding.top = 4, padding.bottom = if (keep) 4 else 10, keep_with_next = keep)))
 TAB <- function(df, caption, widths, left = 1, size = 9.5, hl = NULL) {
+  widths <- widths * min(1, 6.25 / sum(widths))   # text width of the page
   .n$t <- .n$t + 1; CAP(paste("Table", .n$t), caption, TRUE)
   f <- flextable(df); f <- font(f, fontname = "Calibri", part = "all"); f <- fontsize(f, size = size, part = "all")
   f <- bg(f, bg = GREEN, part = "header"); f <- color(f, color = "white", part = "header"); f <- bold(f, part = "header")
@@ -32,6 +33,6 @@ TAB <- function(df, caption, widths, left = 1, size = 9.5, hl = NULL) {
 }
 FIG <- function(file, caption, w, h) {
   .n$f <- .n$f + 1
-  doc <<- body_add_fpar(doc, fpar(external_img(file.path("results", file), width = w, height = h), fp_p = fp_par(text.align = "center", keep_with_next = TRUE)))
+  doc <<- body_add_fpar(doc, fpar(external_img(file.path("results", file), width = w, height = h, alt = caption), fp_p = fp_par(text.align = "center", keep_with_next = TRUE)))
   CAP(paste("Figure", .n$f), caption, FALSE)
 }

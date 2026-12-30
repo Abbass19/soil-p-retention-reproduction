@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 STEPS=("$@")
 [ $# -eq 0 ] && STEPS=(01_download_data 02a_rebuild_input 02b_PRet_For_Paper_adapted 02c_check_text_coding 03_paper_models
   04_gaps 05_importance_top5 06_new_models 07_leave_one_continent_out 08_tables_figures 09_build_deck 10_build_report)
+[ $# -eq 0 ] && rm -rf .cache   # full rerun: do not reuse finished fits
 for s in "${STEPS[@]}"; do
   echo "$(date +%T) start $s"
   if [ -f "code/$s.py" ]; then

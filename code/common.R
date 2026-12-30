@@ -27,14 +27,19 @@ metrics <- function(obs, pred) data.frame(
 # Run named functions f(train_rows, test_rows) -> predictions, for every seed; one CSV per script
 run_all <- function(models, file, seeds = SEEDS) {
   jobs <- expand.grid(model = names(models), seed = seeds, stringsAsFactors = FALSE)
+  # finished fits are kept in .cache/, so an interrupted run resumes; ./run_all.sh without arguments clears it
+  dir.create(".cache", showWarnings = FALSE)
   out <- mclapply(seq_len(nrow(jobs)), function(i) {
+    cf <- file.path(".cache", paste0(gsub("[^A-Za-z0-9]+", "_", paste(basename(file), jobs$model[i], jobs$seed[i])), ".rds"))
+    if (file.exists(cf)) return(readRDS(cf))
     s <- jobs$seed[i]; tr <- split_rows(s); te <- setdiff(seq_len(nrow(d)), tr)
     set.seed(s)
     t0 <- proc.time()[[3]]; r <- models[[jobs$model[i]]](tr, te)
     if (!is.list(r)) r <- list(pred = r)
     if (!is.null(r$test)) te <- r$test
-    cbind(model = jobs$model[i], seed = s, n_test = length(te), metrics(d$P_retention[te], as.vector(r$pred)),
+    r <- cbind(model = jobs$model[i], seed = s, n_test = length(te), metrics(d$P_retention[te], as.vector(r$pred)),
           params = if (is.null(r$params)) "" else r$params, seconds = round(proc.time()[[3]] - t0, 1))
+    saveRDS(r, paste0(cf, ".tmp")); file.rename(paste0(cf, ".tmp"), cf); r
   }, mc.cores = CORES, mc.preschedule = FALSE)
   bad <- vapply(out, inherits, TRUE, "try-error"); if (any(bad)) stop(out[[which(bad)[1]]])
   out <- do.call(rbind, out)

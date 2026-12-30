@@ -7,9 +7,12 @@ cat("Best new model by mean RMSE:", best, "\n")
 fits <- setNames(list(function(tr, te) qrf(dc[tr, XV], y[tr], dc[te, XV]), NEW[[best]]), c("QRF", best))
 jobs <- expand.grid(model = names(fits), continent = names(sort(-table(d$CONTINENT))), stringsAsFactors = FALSE)
 res <- mclapply(seq_len(nrow(jobs)), function(i) {
+  cf <- file.path(".cache", paste0(gsub("[^A-Za-z0-9]+", "_", paste("loco", jobs$model[i], jobs$continent[i])), ".rds"))
+  if (file.exists(cf)) return(readRDS(cf))
   te <- which(d$CONTINENT == jobs$continent[i]); tr <- setdiff(seq_len(nrow(d)), te)
   set.seed(1); p <- fits[[jobs$model[i]]](tr, te); if (is.list(p)) p <- p$pred
-  data.frame(row = te, model = jobs$model[i], continent = jobs$continent[i], obs = y[te], pred = as.vector(p))
+  r <- data.frame(row = te, model = jobs$model[i], continent = jobs$continent[i], obs = y[te], pred = as.vector(p))
+  saveRDS(r, paste0(cf, ".tmp")); file.rename(paste0(cf, ".tmp"), cf); r
 }, mc.cores = CORES, mc.preschedule = FALSE)
 if (any(b <- vapply(res, inherits, TRUE, "try-error"))) stop(res[[which(b)[1]]])
 res <- do.call(rbind, res)

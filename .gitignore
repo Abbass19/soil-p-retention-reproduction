@@ -14,3 +14,5 @@ results/step2/*_ours.csv
 .venv/
 __pycache__/
 ~$*
+.cache/
+logs/*.tmp

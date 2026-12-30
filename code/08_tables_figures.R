@@ -55,10 +55,10 @@ FONT <- if (any(grepl("Carlito", system("fc-list", intern = TRUE)))) "Carlito" e
 th <- theme_minimal(base_size = 15, base_family = FONT) + theme(
   text = element_text(colour = INK), axis.text = element_text(colour = INK), panel.grid.minor = element_blank(),
   panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = "#D5DECB", linewidth = .4),
-  strip.text = element_text(face = "bold", size = 15), legend.position = "top", legend.title = element_blank(),
-  plot.background = element_rect(fill = "white", colour = NA), panel.spacing.x = unit(16, "pt"))
+  strip.text = element_text(face = "bold", size = 14), legend.position = "top", legend.title = element_blank(),
+  plot.background = element_rect(fill = "white", colour = NA), panel.spacing.x = unit(20, "pt"))
 save <- function(p, f, w, h) ggsave(file.path("results", f), p, width = w, height = h, dpi = 200)
-lab <- c(R2_cor = "R\u00b2 (higher is better)", RMSE = "RMSE (lower is better)", MAE = "MAE (lower is better)")
+lab <- c(R2_cor = "R\u00b2 (higher = better)", RMSE = "RMSE (lower = better)", MAE = "MAE (lower = better)")
 long <- function(t) do.call(rbind, lapply(names(lab), function(k) data.frame(model = t$model, section = t$section, metric = factor(lab[k], lab),
   mean = t[[paste0(k, "_mean")]], sd = t[[paste0(k, "_sd")]], paper = t[[c(R2_cor = "paper_R2", RMSE = "paper_RMSE", MAE = "paper_MAE")[[k]]]])))
 sc <- list(scale_colour_manual(values = c(Paper = PAP, "Ours (mean \u00b1 SD, 10 seeds)" = OUR)),
@@ -71,7 +71,7 @@ save(ggplot(a, aes(y = model)) + facet_wrap(~metric, scales = "free_x") +
   geom_segment(aes(x = mean, xend = paper, yend = model), colour = "#9DB68C", linewidth = .8) +
   geom_errorbar(aes(xmin = mean - sd, xmax = mean + sd, colour = OUR_L), width = .22, linewidth = .8, orientation = "y") +
   geom_point(aes(x = mean, colour = OUR_L, shape = OUR_L), size = 3.6) +
-  geom_point(aes(x = paper, colour = "Paper", shape = "Paper"), size = 5) + sc + labs(x = NULL, y = NULL) + th, "comparison_figure.png", 10, 3.9)
+  geom_point(aes(x = paper, colour = "Paper", shape = "Paper"), size = 5) + sc + scale_x_continuous(breaks = scales::breaks_pretty(3)) + labs(x = NULL, y = NULL) + th, "comparison_figure.png", 8.4, 3.3)
 
 b <- long(tab[!grepl("^A2", tab$section), ])
 b$model <- short(b$model); o <- unique(b$model[order(-b$mean * (b$metric == lab["RMSE"]))]); 
@@ -81,8 +81,8 @@ qv <- b[b$model == "QRF", c("metric", "mean")]
 save(ggplot(b, aes(x = mean, y = model)) + facet_grid(grp ~ metric, scales = "free", space = "free_y", switch = "y") +
   geom_vline(data = qv, aes(xintercept = mean), linetype = "22", colour = "#6B4A32") +
   geom_errorbar(aes(xmin = mean - sd, xmax = mean + sd), width = .25, linewidth = .8, colour = OUR, orientation = "y") +
-  geom_point(size = 3.4, colour = OUR) + labs(x = "Mean \u00b1 SD over 10 seeds. Dashed line: QRF with script settings.", y = NULL) + th +
-  theme(strip.placement = "outside", strip.text.y.left = element_text(angle = 0)), "all_models_figure.png", 10, 5.2)
+  geom_point(size = 3.4, colour = OUR) + scale_x_continuous(breaks = scales::breaks_pretty(3)) + labs(x = "Mean \u00b1 SD over 10 seeds. Dashed line: QRF with script settings.", y = NULL) + th +
+  theme(strip.placement = "outside", strip.text = element_text(size = 12.5), strip.text.y.left = element_text(angle = 0)), "all_models_figure.png", 8.6, 4.85)
 
 ql <- do.call(rbind, lapply(names(lab), function(k) data.frame(seed = q$seed, metric = factor(lab[k], lab), v = q[[k]])))
 pv <- data.frame(metric = factor(lab, lab), v = c(.67, 13.9, 8.8)); mv <- aggregate(v ~ metric, ql, mean)
@@ -92,7 +92,7 @@ save(ggplot(ql, aes(x, v)) + facet_wrap(~metric, scales = "free_y") +
   geom_hline(data = pv, aes(yintercept = v, linetype = "Paper"), colour = PAP, linewidth = .8) +
   geom_point(size = 3.2, colour = OUR) + scale_linetype_manual(values = c("Our mean" = "solid", Paper = "22"),
     guide = guide_legend(override.aes = list(colour = c(OUR, PAP)))) + labs(x = "Seed", y = NULL) + th +
-  theme(panel.grid.major.y = element_line(colour = "#D5DECB", linewidth = .4), panel.grid.major.x = element_blank()), "seed_variability.png", 10, 3.8)
+  theme(panel.grid.major.y = element_line(colour = "#D5DECB", linewidth = .4), panel.grid.major.x = element_blank()), "seed_variability.png", 8.6, 3.5)
 
 im <- read.csv("results/importance.csv")
 ord <- c(im$label[order(im$paper_rank)][seq_len(26)], im$label[is.na(im$paper_rank)])
@@ -105,7 +105,7 @@ save(ggplot(il, aes(v, label, fill = w == W[1], alpha = top)) + facet_wrap(~w) +
   geom_text(aes(label = ifelse(is.na(r), "not listed", r), x = ifelse(is.na(v), 0, v)), hjust = -.25, size = 4.1, family = FONT, colour = INK, alpha = 1) +
   scale_fill_manual(values = c("TRUE" = PAP, "FALSE" = OUR), guide = "none") + scale_alpha_manual(values = c(.45, 1), guide = "none") +
   scale_x_continuous(limits = c(0, 1.2), breaks = c(0, .5, 1)) +
-  labs(x = "Relative importance (highest = 1). Number = rank; dark bars = top 5.", y = NULL) + th, "importance.png", 9.5, 7.3)
+  labs(x = "Relative importance (highest = 1). Number = rank; dark bars = top 5.", y = NULL) + th, "importance.png", 8.9, 6.9)
 
 gd <- gg[gg$model != gg$reference & !grepl("without them", gg$model), ]
 gd$label <- c("nodesize 10" = "Node size 10 instead of 5", "26 predictors (no LandUse), mtry 9" = "26 predictors (Land use dropped)",
@@ -117,7 +117,7 @@ gl <- rbind(data.frame(label = gd$label, m = "Change in RMSE", v = gd$change_RMS
 gl$m <- factor(gl$m, unique(gl$m)); gl$label <- factor(gl$label, gd$label[order(-gd$change_RMSE)])
 save(ggplot(gl, aes(v, label)) + facet_wrap(~m) + geom_vline(xintercept = 0, colour = "#6B4A32") +
   geom_errorbar(aes(xmin = v - s, xmax = v + s), width = .25, colour = OUR, linewidth = .8, orientation = "y") + geom_point(size = 3.4, colour = OUR) +
-  labs(x = "Paired change against the script's QRF (mean \u00b1 SD, 10 seeds). Left = better.", y = NULL) + th, "gap_effects.png", 9.5, 4)
+  labs(x = "Change against the script's QRF, mean \u00b1 SD. Left = better.", y = NULL) + th, "gap_effects.png", 8.4, 3.7)
 
 lo <- read.csv("results/leave_one_continent_out.csv"); lo <- lo[lo$continent != "All (pooled)", ]
 lo$continent <- factor(lo$continent, unique(lo$continent[order(lo$n)]))
@@ -131,3 +131,9 @@ l <- renv::lockfile_read()
 pk <- sort(trimws(strsplit(read.dcf("DESCRIPTION")[, "Imports"], ",")[[1]]))
 write.csv(data.frame(package = c("R", pk), version = c(l$R$Version, sapply(pk, function(p) l$Packages[[p]]$Version))),
           "results/software_versions.csv", row.names = FALSE)
+
+# Table 4 check: R2 and RMSE of one row imply the SD of its test values
+y <- read.csv("data/Pretention_data_Residuals.csv"); set.seed(1); library(rsample)
+sds <- sapply(1:10, function(s) { set.seed(s); sd(testing(initial_split(y, prop = .7, strata = CONTINENT))$P_retention) })
+write.csv(rbind(data.frame(model = paper$model, R2 = paper$paper_R2, RMSE = paper$paper_RMSE, implied_sd = round(paper$paper_RMSE / sqrt(1 - paper$paper_R2), 1)),
+  data.frame(model = "Our test sets (mean SD, 10 seeds)", R2 = NA, RMSE = NA, implied_sd = round(mean(sds), 1))), "results/table4_consistency.csv", row.names = FALSE, na = "")

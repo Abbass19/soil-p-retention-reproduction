@@ -34,6 +34,7 @@ class Deck:
         self.ph = [copy.deepcopy(sh._element) for sh in s5.shapes if sh.is_placeholder]  # title, source, number
         self.tbl = copy.deepcopy(by['Model results table']._element)
         self.layout = s5.slide_layout
+        self.notes_tree = copy.deepcopy(s5.notes_slide.shapes._spTree)
 
     def _id(self):
         return max([int(e.get('id')) for e in self.s.shapes._spTree.iter(qn('p:cNvPr'))] + [1]) + 1
@@ -56,8 +57,22 @@ class Deck:
             else:
                 el.find('.//' + qn('a:t')).text = str(len(self.prs.slides))
             self._add(el)
-        self.s.notes_slide.notes_text_frame.text = '\n'.join(f'{i}. {n}' for i, n in enumerate(notes, 1))
+        self.notes(self.s, notes)
         return self.s
+
+    def notes(self, slide, lines):
+        """Speaker notes in the same layout as the team's notes (copied from slide 5)."""
+        old = slide.notes_slide.shapes._spTree
+        tree = copy.deepcopy(self.notes_tree); old.getparent().replace(old, tree)
+        for sp in tree.iter(qn('p:sp')):
+            ph = sp.find('.//' + qn('p:ph'))
+            if ph is not None and ph.get('type') == 'body':
+                tx = sp.find(qn('p:txBody')); ps = tx.findall(qn('a:p')); proto = copy.deepcopy(ps[0])
+                for p in ps: tx.remove(p)
+                for i, line in enumerate(lines, 1):
+                    p = copy.deepcopy(proto); rs = p.findall(qn('a:r')); rs[0].find(qn('a:t')).text = f'{i}. {line}'
+                    for r in rs[1:]: p.remove(r)
+                    tx.append(p)
 
     def text(self, x, y, w, h, paras, anchor='t'):
         i = self._id()
