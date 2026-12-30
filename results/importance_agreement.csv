@@ -1,0 +1,3 @@
+"measure","spearman_with_fig3","shared_top5","our_top5"
+"permutation (%IncMSE)",0.74017094017094,2,"bdod_0_15; Runoff; cec_0_15; GMTEDElevation; PopDensity"
+"node purity",0.989059829059829,5,"Runoff; bdod_0_15; wv_0_15; Rainfall; soc_0_15"

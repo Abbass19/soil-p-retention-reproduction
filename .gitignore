@@ -11,3 +11,6 @@ data/*.csv
 data/*.xlsx
 Rplots.pdf
 results/step2/*_ours.csv
+.venv/
+__pycache__/
+~$*

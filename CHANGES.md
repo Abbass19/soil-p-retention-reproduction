@@ -107,3 +107,28 @@ The full-data values are computed on the training rows. Out-of-bag variance expl
 2. 761 of the 5,730 rows have the same Lat/Long as an earlier row, and 415 are exact duplicates apart from UID (duplicate count includes the fitted values). A random split can put them in both training and test sets.
 3. The fitted values in `Final_Data_Fits.xlsx` and in `Pretention_data_Residuals.csv` differ (mean absolute difference 0.82, maximum 8.1): they come from two different fits.
 4. 3 rows have an empty `WRB_Group`, 32 an empty `Income_cla`, 8 an empty `WWFBiomes`, 3 an empty `LandUse`. `complete.cases` keeps them; the empty string acts as a category.
+
+## Steps 3-7 - Reproduction on 10 splits (2026-12-30)
+Splits: `rsample::initial_split(prop = 0.7, strata = CONTINENT)`, seeds 1-10 (`code/common.R`). All values below: test set, mean over 10 seeds.
+
+### Settings
+- The paper text gives no tree count, mtry or node size. 150 trees comes from the script. mtry 9 and node size 5 are package defaults.
+- `quantregForest` 1.4-0 with `nthreads = 1` passes its arguments to `randomForest`, so its default node size is 5. Checked: the same seed gives the same forest with the default and with `nodesize = 5`, not with 10 (`results/runs/nodesize_check.csv`).
+- With 26 predictors the default mtry would be 8. mtry 9 corresponds to the 27 predictors in the script.
+- Text predictors: QRF gets text columns, as in the script. The other models get factors.
+- Models other than QRF are not in the authors' script. Their settings are not in the paper; package defaults are used, and larger settings are listed separately as our guess.
+
+### Models (`code/03_paper_models.R`)
+- QRF: R2 0.671, RMSE 13.78, MAE 8.53. Paper: 0.67, 13.9, 8.8.
+- CART, MARS and boosted trees with defaults have lower R2 than Table 4. CART and boosted trees also have lower or similar R2 to Table 4 only when made larger (cp 0.001; 500 trees, depth 6).
+- Random forest with defaults (no score in the paper): R2 0.696, RMSE 13.17, MAE 8.88.
+
+### Importance and top 5 (`code/05_importance_top5.R`)
+- The paper describes permutation importance. Fig. 3 agrees with node purity (Spearman 0.99, same top 5), which is what the script's `varImpPlot` shows without `importance = TRUE`. Agreement with permutation importance: Spearman 0.74, 2 of the top 5.
+- The Fig. 3 values in `code/paper_fig3.csv` were read from the bar lengths in the figure image.
+- Top 5 only: R2 0.610 against 0.671 with all predictors. Paper: 0.62 against 0.68.
+
+### Gaps (`code/04_gaps.R`)
+- The extra predictor in the script is `LandUse`: it is the only one of the 27 that Fig. 3 does not list.
+- NDVI and EVI exist in `Final_Data_Fits.xlsx` (sheet Original_Data) as one component each (`NDVI_PCA`, `EVI_PCA`), complete for 5,704 of 5,730 rows.
+- A few test rows have a missing value in one tree when all tree values are read. `mean` needs `na.rm = TRUE`; the median in quantregForest already ignores them.

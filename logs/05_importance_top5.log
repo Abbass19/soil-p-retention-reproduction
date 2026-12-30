@@ -1,0 +1,39 @@
+                measure spearman_with_fig3 shared_top5
+1 permutation (%IncMSE)          0.7401709           2
+2           node purity          0.9890598           5
+                                                 our_top5
+1 bdod_0_15; Runoff; cec_0_15; GMTEDElevation; PopDensity
+2          Runoff; bdod_0_15; wv_0_15; Rainfall; soc_0_15
+                           label paper_rank rank_perm rank_purity
+               Soil bulk density          3         1           2
+              Mean annual runoff          1         2           1
+   Soil cation exchange capacity          9         3           8
+                       Elevation         12         4          11
+              Population density         15         5          16
+                  Catchment area          6         6           6
+                            Clay          7         7           7
+     Soil water holding capacity          2         8           3
+         Mean annual temperature         13         9          12
+                 Parent material         16        10          15
+             Soil organic carbon          5        11           5
+                    Income class         20        12          22
+                            Silt         11        13           9
+                         Soil pH          8        14          10
+                    Soil Olsen P         10        15          13
+                            Sand         14        16          14
+       Mean annual precipitation          4        17           4
+         Percentage of bare land         21        18          20
+ World Reference Base soil group         25        19          25
+         Percentage of grassland         23        20          23
+                           Slope         17        21          18
+            Percentage of forest         19        22          19
+         Percentage of shrubland         22        23          21
+                           Biome         24        24          24
+        Land use (not in Fig. 3)         NA        25          26
+                   Soil nitrogen         18        26          17
+                        Cropland         26        27          27
+                   model R2_cor R2_sse   RMSE   MAE seconds
+       All 27 predictors  0.671  0.663 13.777 8.530   15.43
+           Paper's top 5  0.610  0.603 14.973 9.435    3.67
+ Our top 5 (permutation)  0.610  0.602 14.984 9.470    3.66
+ Our top 5 (node purity)  0.610  0.603 14.973 9.435    3.77

@@ -1,0 +1,27 @@
+paper_rank,label,predictor,paper_relative
+1,Mean annual runoff,Runoff,1.00
+2,Soil water holding capacity,wv_0_15,0.65
+3,Soil bulk density,bdod_0_15,0.58
+4,Mean annual precipitation,Rainfall,0.49
+5,Soil organic carbon,soc_0_15,0.39
+6,Catchment area,UP_AREA,0.23
+7,Clay,clay_0_15,0.22
+8,Soil pH,ph_0_15,0.22
+9,Soil cation exchange capacity,cec_0_15,0.22
+10,Soil Olsen P,stp_0_20cmAvg,0.19
+11,Silt,silt_0_15,0.17
+12,Elevation,GMTEDElevation,0.17
+13,Mean annual temperature,Temp,0.17
+14,Sand,sand_0_15,0.16
+15,Population density,PopDensity,0.16
+16,Parent material,ParentMaterial,0.15
+17,Slope,GMTEDSlopePercent,0.13
+18,Soil nitrogen,nitrogen_0_15,0.13
+19,Percentage of forest,MOD44BTree,0.12
+20,Income class,Income_cla,0.11
+21,Percentage of bare land,MOD44BNonVeg,0.11
+22,Percentage of shrubland,MOD44BShrub,0.10
+23,Percentage of grassland,MOD44BNonTree,0.10
+24,Biome,WWFBiomes,0.08
+25,World Reference Base soil group,WRB_Group,0.06
+26,Cropland,Cropland_GFSAD30,0.01
