@@ -2,8 +2,9 @@
 # Runs once when the Codespace is created.
 set -e
 
-# System library needed to load ie2misc (through tcltk)
-sudo apt-get update -qq && sudo apt-get install -y -qq libtcl8.6 libtk8.6
+# System libraries: tcl/tk for ie2misc, libuv for fs (officer/flextable), LibreOffice for PDF export
+sudo apt-get update -qq && sudo apt-get install -y -qq libtcl8.6 libtk8.6 libuv1 \
+  libreoffice-impress libreoffice-writer poppler-utils
 
 # R packages at the versions recorded in renv.lock
 Rscript -e 'renv::restore(prompt = FALSE)'

@@ -2,16 +2,23 @@ Type: Project
 Description: R dependencies of the reproduction, read by renv (snapshot type "explicit").
 Imports:
     caret,
+    Cubist,
     data.table,
     earth,
+    flextable,
     gbm,
     ggplot2,
     here,
     ie2misc,
+    kernlab,
+    lightgbm,
     Metrics,
+    officer,
     quantregForest,
     randomForest,
+    ranger,
     readxl,
     rpart,
     rsample,
-    VeryLargeIntegers
+    VeryLargeIntegers,
+    xgboost
