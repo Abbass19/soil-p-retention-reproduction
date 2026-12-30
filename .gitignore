@@ -5,3 +5,8 @@ renv/library/
 renv/staging/
 *.zip
 data/raw_large/
+
+# Downloaded by code/01_download_data.R
+data/*.csv
+data/*.xlsx
+Rplots.pdf
