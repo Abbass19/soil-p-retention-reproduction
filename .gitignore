@@ -10,3 +10,4 @@ data/raw_large/
 data/*.csv
 data/*.xlsx
 Rplots.pdf
+results/step2/*_ours.csv

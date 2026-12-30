@@ -38,3 +38,72 @@ Source: Figshare item 28612607, version 1. Script: `code/01_download_data.R`. Al
 | rpart | 4.1.27 |
 | rsample | 1.3.2 |
 | VeryLargeIntegers | 0.2.1 |
+
+- `.devcontainer/setup.sh` changed to install from `renv.lock` (`renv::restore()`) instead of the newest CRAN versions. Restore tested in a clean clone with an empty cache: 100 packages, all direct dependencies load.
+
+## Step 2 - Original script (2026-12-30)
+
+### Runs of the unmodified script
+
+| Run | Result | Log |
+|---|---|---|
+| 1 | Stops at line 6, `library(ie2misc)`: tcltk cannot load, `libtcl8.6.so` missing | `logs/02_as_is_run1.log` |
+| 2 | After installing system packages libtcl8.6 and libtk8.6: stops at line 13, `PRet_Original_data.csv` does not exist | `logs/02_as_is_run2.log` |
+
+libtcl8.6 and libtk8.6 were added to `.devcontainer/setup.sh`.
+
+### Missing inputs
+- `PRet_Original_data.csv`: rebuilt from sheet `Original_Data` of `Final_Data_Fits.xlsx` (`code/02a_rebuild_input.R`). 6,387 rows, 5,730 complete rows. The 32 columns used and the row order equal `Pretention_data_Residuals.csv`.
+- The rebuilt file also has `EVI_PCA` and `NDVI_PCA` (22 and 26 missing values in the 5,730 rows), usable in step 7. The script's commented-out names are `EVI_PCAG84` and `NDVI_PCAG84`.
+- `NewDataOct20/Global10k2Points.csv`: not in the downloaded files. The blocks that use it are skipped.
+
+### Changes in the adapted copy
+File: `code/02b_PRet_For_Paper_adapted.R`. Diff: `logs/02_adapted.diff`.
+
+| Original line | Change |
+|---|---|
+| after 10 | added `set.seed(1)` and a PDF device for plots |
+| 12 | input path -> `data/` |
+| 18-35 | removed (reads the global grid) |
+| 83 | output path -> `results/step2/` |
+| 85-140 | removed (global grid predictions) |
+
+### Result of the adapted copy (seed 1, one split)
+Log: `logs/02_adapted_run.log`. Plots: `results/step2/plots.pdf`.
+
+| Metric | Ours, test | Paper, test |
+|---|---|---|
+| R2 (squared correlation) | 0.674 | 0.67 |
+| Nash-Sutcliffe | 0.661 | - |
+| RMSE | 14.36 | 13.9 |
+| MAE | 8.73 | 8.8 |
+
+| Metric | Ours, full-data fit | Published CSV, full-data fit |
+|---|---|---|
+| R2 (squared correlation) | 0.942 | 0.942 |
+| Nash-Sutcliffe | 0.934 | 0.935 |
+| MSE | 37.77 | 37.48 |
+| MAE | 3.88 | 3.87 |
+
+The full-data values are computed on the training rows. Out-of-bag variance explained: 70.7%.
+
+### Checks of the notes in the brief
+- `mtry`: 9 used (printed by the model). `nodesize`: the randomForest regression default is 5. Both equal the paper values.
+- Predictors in the code: 27.
+- `library(ie2misc)` masks `mae` from Metrics; `vnse` gives the same value as the script's own Nash-Sutcliffe.
+- `table(test_data$Group)` (line 149) returns an empty table: there is no `Group` column.
+
+### Issues found
+1. Text predictors are coded inconsistently. `WRB_Group`, `ParentMaterial`, `Income_cla`, `WWFBiomes` and `LandUse` are passed as character columns. randomForest 4.7-1.2 converts them to integer codes separately in each data frame, and treats the codes as ordered numbers. If a category is absent from the test set, later categories get a different code than in training.
+   Check: `code/02c_check_text_coding.R`, log `logs/02_text_coding.log`. Same model, test-set median predictions:
+
+   | Seed | R2, script coding | R2, training codes | RMSE, script coding | RMSE, training codes |
+   |---|---|---|---|---|
+   | 1 | 0.674 | 0.683 | 13.30 | 13.07 |
+   | 2 | 0.680 | 0.695 | 13.82 | 13.39 |
+   | 3 | 0.644 | 0.657 | 14.54 | 14.17 |
+
+   Lines 104-138 predict the global grid one continent at a time, so the same mechanism can apply there. On the 5,730 soil points, predicting by continent changes predictions by 0.9 (Asia) to 5.1 (South America) percentage points on average. The effect on the published map was not measured (grid input not available).
+2. 761 of the 5,730 rows have the same Lat/Long as an earlier row, and 415 are exact duplicates apart from UID (duplicate count includes the fitted values). A random split can put them in both training and test sets.
+3. The fitted values in `Final_Data_Fits.xlsx` and in `Pretention_data_Residuals.csv` differ (mean absolute difference 0.82, maximum 8.1): they come from two different fits.
+4. 3 rows have an empty `WRB_Group`, 32 an empty `Income_cla`, 8 an empty `WWFBiomes`, 3 an empty `LandUse`. `complete.cases` keeps them; the empty string acts as a category.

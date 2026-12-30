@@ -1,0 +1,16 @@
+Loading required package: randomForest
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+Error: package or namespace load failed for ‘ie2misc’:
+ .onLoad failed in loadNamespace() for 'tcltk', details:
+  call: dyn.load(file, DLLpath = DLLpath, ...)
+  error: unable to load shared object '/usr/local/lib/R/library/tcltk/libs/tcltk.so':
+  libtcl8.6.so: cannot open shared object file: No such file or directory
+Execution halted

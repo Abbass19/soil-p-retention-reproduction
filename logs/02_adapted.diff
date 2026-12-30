@@ -1,0 +1,87 @@
+10a11,12
+> set.seed(1)                                   # ADDED: the original has no seed
+> pdf(here("results/step2/plots.pdf"))          # ADDED: plot file
+12c14
+< filenameP <- here("PRet_Original_data.csv")
+---
+> filenameP <- here("data/PRet_Original_data.csv")
+18,35d19
+< filenameSTP <- here("NewDataOct20/Global10k2Points.csv")
+< STP10kV2 <- fread(file=filenameSTP,  header=TRUE)  # nrows=10,
+< STP10kV2 <- as.data.frame(STP10kV2)
+< 
+< STP10kV2$Plants_AGB_Means <- NULL
+< STP10kV2$UID <- 1:dim(STP10kV2)[1]
+< STP10kV2All <- STP10kV2
+< STP10kV2a <- STP10kV2[which(complete.cases(STP10kV2)),]
+< 
+< STP10kV2$NDVI_PCA <- NULL
+< STP10kV2$EVI_PCA <- NULL
+< STP10kV2$SoilGridsInt <- NULL
+< STP10kV2$ParentMaterial_GLIM <- NULL
+< STP10kV2 <- STP10kV2[which(complete.cases(STP10kV2)),]
+< 
+< summary(STP10kV2)
+< STP10kV2All <- NULL
+< STP10kV2a <- NULL
+83c67
+< write.csv(PRetentionV, here("Pretention_data_Residuals.csv"), row.names=FALSE)
+---
+> write.csv(PRetentionV, here("results/step2/Pretention_data_Residuals_ours.csv"), row.names=FALSE)
+85,140d68
+< names(STP10kV2)
+< STP10kV2$ParentMaterial <- STP10kV2$Parent_Material
+< STP10kV2$UP_AREA <- STP10kV2$UP_AREA_1
+< STP10kV2$Income_cla <- STP10kV2$Income_class
+< 
+< Varskeep10k <- c("Temp","Rainfall","GMTEDElevation","GMTEDSlopePercent","bdod_0_15","sand_0_15","silt_0_15","clay_0_15",
+<                  "ph_0_15","soc_0_15","nitrogen_0_15","stp_0_20cmAvg","wv_0_15","cec_0_15","Runoff","PopDensity",
+<                  "Cropland_GFSAD30","MOD44BTree","MOD44BNonVeg","MOD44BShrub","MOD44BNonTree","WRB_Group","ParentMaterial",
+<                  "UP_AREA","Income_cla","WWFBiomes","LandUse","Lat","Long","UID","CONTINENT") 
+< 
+< STP10kV2preda <- as.data.frame(STP10kV2[,Varskeep10k])
+< STP10kV2pred <- STP10kV2preda[complete.cases(STP10kV2preda),]
+< table(STP10kV2pred$CONTINENT)
+< lSTP10kV2pred <- length(STP10kV2pred$CONTINENT)
+< STP10kV2pred$pred02 <- rep(0,lSTP10kV2pred)
+< STP10kV2pred$pred05 <- rep(0,lSTP10kV2pred)
+< STP10kV2pred$pred08 <- rep(0,lSTP10kV2pred)
+< 
+< whatqs20_80 <- c(0.2,0.5,0.8)
+< predOP10kAustralia <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="Australia"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Australia"),]$pred02 <- predOP10kAustralia[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Australia"),]$pred05 <- predOP10kAustralia[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Australia"),]$pred08 <- predOP10kAustralia[,3]
+< predOP10kOceania <- NULL
+< predOP10kOceania <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="Oceania"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Oceania"),]$pred02 <- predOP10kOceania[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Oceania"),]$pred05 <- predOP10kOceania[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Oceania"),]$pred08 <- predOP10kOceania[,3]
+< predOP10kOceania <- NULL
+< predOP10kAfrica <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="Africa"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Africa"),]$pred02 <- predOP10kAfrica[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Africa"),]$pred05 <- predOP10kAfrica[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Africa"),]$pred08 <- predOP10kAfrica[,3]
+< predOP10kAfrica <- NULL
+< predOP10kAsia <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="Asia"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Asia"),]$pred02 <- predOP10kAsia[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Asia"),]$pred05 <- predOP10kAsia[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Asia"),]$pred08 <- predOP10kAsia[,3]
+< predOP10kAsia <- NULL
+< predOP10kEurope <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="Europe"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Europe"),]$pred02 <- predOP10kEurope[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Europe"),]$pred05 <- predOP10kEurope[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="Europe"),]$pred08 <- predOP10kEurope[,3]
+< predOP10kEurope <- NULL
+< predOP10kNAmerica <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="North America"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="North America"),]$pred02 <- predOP10kNAmerica[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="North America"),]$pred05 <- predOP10kNAmerica[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="North America"),]$pred08 <- predOP10kNAmerica[,3]
+< predOP10kNAmerica <- NULL
+< predOP10kSAmerica <- as.data.frame(predict(qrf1, STP10kV2pred[which(STP10kV2pred$CONTINENT=="South America"),], predict.all = T, what=whatqs20_80 ))
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="South America"),]$pred02 <- predOP10kSAmerica[,1]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="South America"),]$pred05 <- predOP10kSAmerica[,2]
+< STP10kV2pred[which(STP10kV2pred$CONTINENT=="South America"),]$pred08 <- predOP10kSAmerica[,3]
+< predOP10kSAmerica <- NULL
+< 
+< write.csv(STP10kV2pred, here("Global10k2_P_Retention_Predictions.csv"), row.names=FALSE)

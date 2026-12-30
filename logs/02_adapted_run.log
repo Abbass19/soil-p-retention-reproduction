@@ -1,0 +1,102 @@
+Loading required package: randomForest
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+
+Attaching package: ‘ie2misc’
+
+The following objects are masked from ‘package:Metrics’:
+
+    mae, mape, rmse
+
+Warning message:
+no DISPLAY variable so Tk is not available 
+here() starts at /workspaces/soil-p-retention-reproduction
+
+Call:
+ quantregForest(x = qrfPredsPRet, y = PRet, nthreads = 1, keep.inbag = FALSE,      ntree = 150) 
+               Type of random forest: regression
+                     Number of trees: 150
+No. of variables tried at each split: 9
+
+          Mean of squared residuals: 167.9582
+                    % Var explained: 70.74
+[1] 34.66223 37.76576 40.86930
+[1] "MAE: 3.88069735508395"
+[1] "MSE: 37.7657637251691"
+[1] "R2: 0.942042175864306"
+[1] "Nash-Sutcliffe: 0.93421365008919"
+
+       Africa          Asia     Australia        Europe North America 
+         1668           811           541           285          1639 
+      Oceania South America 
+          219           567 
+
+       Africa          Asia     Australia        Europe North America 
+         1153           577           368           208          1164 
+      Oceania South America 
+          147           393 
+< table of extent 0 >
+ [1] "Temp"              "Rainfall"          "GMTEDElevation"   
+ [4] "GMTEDSlopePercent" "bdod_0_15"         "sand_0_15"        
+ [7] "silt_0_15"         "clay_0_15"         "ph_0_15"          
+[10] "soc_0_15"          "nitrogen_0_15"     "stp_0_20cmAvg"    
+[13] "wv_0_15"           "cec_0_15"          "CONTINENT"        
+[16] "Runoff"            "Cropland_GFSAD30"  "MOD44BTree"       
+[19] "MOD44BNonVeg"      "MOD44BShrub"       "MOD44BNonTree"    
+[22] "WRB_Group"         "PopDensity"        "ParentMaterial"   
+[25] "UP_AREA"           "Income_cla"        "WWFBiomes"        
+[28] "UID"               "Lat"               "Long"             
+[31] "LandUse"           "P_retention"       "predictedPRet"    
+[34] "residualsPRet"    
+ [1] "Temp"              "Rainfall"          "GMTEDElevation"   
+ [4] "GMTEDSlopePercent" "bdod_0_15"         "sand_0_15"        
+ [7] "silt_0_15"         "clay_0_15"         "ph_0_15"          
+[10] "soc_0_15"          "nitrogen_0_15"     "stp_0_20cmAvg"    
+[13] "wv_0_15"           "cec_0_15"          "CONTINENT"        
+[16] "Runoff"            "Cropland_GFSAD30"  "MOD44BTree"       
+[19] "MOD44BNonVeg"      "MOD44BShrub"       "MOD44BNonTree"    
+[22] "WRB_Group"         "PopDensity"        "ParentMaterial"   
+[25] "UP_AREA"           "Income_cla"        "WWFBiomes"        
+[28] "UID"               "Lat"               "Long"             
+[31] "LandUse"           "P_retention"       "predictedPRet"    
+[34] "residualsPRet"    
+ [1] "Temp"              "Rainfall"          "GMTEDElevation"   
+ [4] "GMTEDSlopePercent" "bdod_0_15"         "sand_0_15"        
+ [7] "silt_0_15"         "clay_0_15"         "ph_0_15"          
+[10] "soc_0_15"          "nitrogen_0_15"     "stp_0_20cmAvg"    
+[13] "wv_0_15"           "cec_0_15"          "CONTINENT"        
+[16] "Runoff"            "Cropland_GFSAD30"  "MOD44BTree"       
+[19] "MOD44BNonVeg"      "MOD44BShrub"       "MOD44BNonTree"    
+[22] "WRB_Group"         "PopDensity"        "ParentMaterial"   
+[25] "UP_AREA"           "Income_cla"        "WWFBiomes"        
+[28] "UID"               "Lat"               "Long"             
+[31] "LandUse"           "P_retention"       "predictedPRet"    
+[34] "residualsPRet"    
+ [1] "Temp"              "Rainfall"          "GMTEDElevation"   
+ [4] "GMTEDSlopePercent" "bdod_0_15"         "sand_0_15"        
+ [7] "silt_0_15"         "clay_0_15"         "ph_0_15"          
+[10] "soc_0_15"          "nitrogen_0_15"     "stp_0_20cmAvg"    
+[13] "wv_0_15"           "cec_0_15"          "Runoff"           
+[16] "Cropland_GFSAD30"  "MOD44BTree"        "MOD44BNonVeg"     
+[19] "MOD44BShrub"       "MOD44BNonTree"     "WRB_Group"        
+[22] "PopDensity"        "ParentMaterial"    "UP_AREA"          
+[25] "Income_cla"        "WWFBiomes"         "LandUse"          
+[1] 179.3929 206.2168 233.0406
+[1] "MAE: 8.72581260174419"
+[1] "MSE: 206.21675871998"
+[1] "R2: 0.674354775420619"
+[1] "Nash Sutcliffe: 0.661486677820208"
+[1] "Nash Sutcliffe: 0.661486677820208"
+Warning message:
+In any(observed) : coercing argument of type 'double' to logical
+
+real	0m35.008s
+user	0m30.749s
+sys	0m0.839s

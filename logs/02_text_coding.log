@@ -1,0 +1,32 @@
+27 predictors; text: WRB_Group, ParentMaterial, Income_cla, WWFBiomes, LandUse 
+
+70/30 split, test-set median predictions
+seed 1 | test rows 1720 | rows with a category unseen in training: 0 
+  rows with shifted code: WRB_Group=0, ParentMaterial=1717, Income_cla=0, WWFBiomes=1718, LandUse=0 
+                  r2   NSE   RMSE   MAE
+script_coding  0.674 0.668 13.302 8.161
+training_codes 0.683 0.679 13.067 8.013
+seed 2 | test rows 1721 | rows with a category unseen in training: 0 
+  rows with shifted code: WRB_Group=189, ParentMaterial=1718, Income_cla=0, WWFBiomes=1720, LandUse=0 
+                  r2   NSE   RMSE   MAE
+script_coding  0.680 0.669 13.819 8.412
+training_codes 0.695 0.689 13.393 8.160
+seed 3 | test rows 1721 | rows with a category unseen in training: 0 
+  rows with shifted code: WRB_Group=0, ParentMaterial=1716, Income_cla=0, WWFBiomes=1719, LandUse=1721 
+                  r2   NSE   RMSE   MAE
+script_coding  0.644 0.631 14.544 8.810
+training_codes 0.657 0.650 14.172 8.534
+
+Full-data fit predicted continent by continent (as the script does for the global grid)
+                 n mean_abs_change pct_rows_changed_over_5
+Africa        1668            3.31                    27.2
+Asia           811            0.92                     3.8
+Australia      541            1.00                     6.5
+Europe         285            2.02                     9.8
+North America 1639            2.26                    11.6
+Oceania        219            4.41                    28.3
+South America  567            5.07                    29.1
+
+real	0m41.865s
+user	0m38.802s
+sys	0m0.396s

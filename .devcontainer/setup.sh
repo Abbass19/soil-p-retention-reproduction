@@ -2,14 +2,11 @@
 # Runs once when the Codespace is created.
 set -e
 
-# R packages (binary builds from Posit Package Manager, preconfigured in the rocker image)
-Rscript -e 'install.packages(c(
-  "renv", "data.table", "ggplot2", "quantregForest", "randomForest", "rsample",
-  "Metrics", "here", "caret", "rpart", "earth", "gbm", "readxl", "VeryLargeIntegers"
-))'
+# System library needed to load ie2misc (through tcltk)
+sudo apt-get update -qq && sudo apt-get install -y -qq libtcl8.6 libtk8.6
 
-# ie2misc is used by the original script; it may be archived on CRAN, so do not fail on it
-Rscript -e 'tryCatch(install.packages("ie2misc"), error = function(e) message("ie2misc not installed: ", conditionMessage(e)))' || true
+# R packages at the versions recorded in renv.lock
+Rscript -e 'renv::restore(prompt = FALSE)'
 
 # Claude Code CLI (the VS Code extension is installed via devcontainer.json)
 curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code CLI install failed; the VS Code extension still works."

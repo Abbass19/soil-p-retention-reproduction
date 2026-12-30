@@ -1,0 +1,24 @@
+Loading required package: randomForest
+randomForest 4.7-1.2
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: ‘randomForest’
+
+The following object is masked from ‘package:ggplot2’:
+
+    margin
+
+
+Attaching package: ‘ie2misc’
+
+The following objects are masked from ‘package:Metrics’:
+
+    mae, mape, rmse
+
+Warning message:
+no DISPLAY variable so Tk is not available 
+here() starts at /workspaces/soil-p-retention-reproduction
+Error in fread(filenameP, header = TRUE) : 
+  File '/workspaces/soil-p-retention-reproduction/PRet_Original_data.csv' does not exist or is non-readable. getwd()=='/workspaces/soil-p-retention-reproduction'
+Calls: as.data.frame -> fread -> stopf -> raise_condition -> signal
+Execution halted
