@@ -1,0 +1,7 @@
+                  model R2_cor R2_sse   RMSE   MAE seconds
+              QRF tuned  0.682  0.677 13.501 8.305   37.77
+ Random forest (ranger)  0.694  0.691 13.213 8.887   57.11
+                XGBoost  0.697  0.696 13.089 8.670   29.04
+               LightGBM  0.696  0.695 13.116 8.688   14.24
+                 Cubist  0.682  0.680 13.444 8.813   56.83
+       SVM (RBF kernel)  0.636  0.633 14.387 9.464   48.42
