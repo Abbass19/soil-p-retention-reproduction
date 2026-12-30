@@ -1,0 +1,22 @@
+                                       model R2_cor R2_sse   RMSE    MAE
+                       QRF (script settings)  0.671  0.663 13.777  8.530
+                               Random forest  0.696  0.693 13.171  8.877
+                                        CART  0.436  0.434 17.867 12.952
+                                        MARS  0.516  0.514 16.560 11.930
+                      Gradient boosted trees  0.512  0.508 16.661 12.189
+                             CART (cp 0.001)  0.546  0.531 16.268 11.068
+                             MARS (degree 2)  0.515  0.512 16.583 11.784
+ Gradient boosted trees (500 trees, depth 6)  0.659  0.658 13.891  9.601
+ seconds
+    9.71
+   46.77
+    0.29
+    2.22
+    1.40
+    0.39
+    4.03
+    5.80
+
+real	6m1.809s
+user	10m49.529s
+sys	0m11.668s
