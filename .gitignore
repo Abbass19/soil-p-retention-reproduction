@@ -1,0 +1,7 @@
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+*.zip
+data/raw_large/

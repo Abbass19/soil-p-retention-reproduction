@@ -1,0 +1,14 @@
+{
+  "name": "soil-p-retention-reproduction (R)",
+  "image": "ghcr.io/rocker-org/devcontainer/r-ver:4.4",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "REditorSupport.r"
+      ]
+    }
+  }
+}
