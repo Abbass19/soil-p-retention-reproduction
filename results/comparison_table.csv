@@ -1,0 +1,16 @@
+"section","model","paper_R2","paper_RMSE","paper_MAE","n_seeds","R2_cor_mean","R2_cor_sd","R2_sse_mean","R2_sse_sd","RMSE_mean","RMSE_sd","MAE_mean","MAE_sd"
+"A. Paper's models, package defaults","CART",0.54,18.2,13.1,10,0.4358,0.0221,0.4341,0.023,17.8672,0.3921,12.9521,0.191
+"A. Paper's models, package defaults","MARS",0.55,18,13.4,10,0.5159,0.017,0.514,0.0177,16.5601,0.4051,11.9297,0.2532
+"A. Paper's models, package defaults","Gradient boosted trees",0.67,15.3,10.6,10,0.5118,0.0134,0.5081,0.0116,16.6608,0.3127,12.1895,0.1866
+"A. Paper's models, package defaults","QRF (script settings)",0.67,13.9,8.8,10,0.6707,0.0242,0.6634,0.0261,13.7768,0.6115,8.5303,0.3486
+"A. Paper's models, package defaults","QRF (nodesize 10)",,,,10,0.6678,0.0219,0.6593,0.0233,13.8615,0.5787,8.7016,0.3493
+"A. Paper's models, package defaults","Random forest",,,,10,0.6962,0.0181,0.6925,0.0174,13.1708,0.475,8.8773,0.2861
+"A2. Paper's models, larger settings (our guess)","CART (cp 0.001)",,,,10,0.546,0.0264,0.5309,0.0263,16.2677,0.5961,11.0679,0.3679
+"A2. Paper's models, larger settings (our guess)","MARS (degree 2)",,,,10,0.5149,0.0265,0.5125,0.028,16.583,0.571,11.7836,0.3371
+"A2. Paper's models, larger settings (our guess)","Gradient boosted trees (500 trees, depth 6)",,,,10,0.6591,0.0194,0.658,0.0195,13.8906,0.4952,9.6006,0.2896
+"B. Our extensions (tuned by 5-fold CV in training)","XGBoost",,,,10,0.6969,0.0178,0.6963,0.0175,13.089,0.4587,8.6702,0.2578
+"B. Our extensions (tuned by 5-fold CV in training)","LightGBM",,,,10,0.6956,0.0172,0.695,0.0169,13.1158,0.4362,8.688,0.2663
+"B. Our extensions (tuned by 5-fold CV in training)","Random forest (ranger)",,,,10,0.6937,0.0183,0.6906,0.0175,13.2125,0.481,8.8865,0.2995
+"B. Our extensions (tuned by 5-fold CV in training)","Cubist",,,,10,0.6817,0.0208,0.6795,0.0207,13.4444,0.534,8.8133,0.2795
+"B. Our extensions (tuned by 5-fold CV in training)","QRF tuned",,,,10,0.6816,0.0226,0.6767,0.0236,13.5013,0.5869,8.3052,0.3674
+"B. Our extensions (tuned by 5-fold CV in training)","SVM (RBF kernel)",,,,10,0.6363,0.026,0.633,0.0264,14.3866,0.6134,9.4643,0.3293

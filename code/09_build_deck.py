@@ -169,7 +169,25 @@ D.caption(8.4, 5.1, 4.43, 'Mean over 10 splits. NDVI/EVI are compared on the row
 new = [r for r in tab.values() if r['section'].startswith('B')]
 best = [r for r in new if r['model'] != 'QRF tuned'][0]; bn = best['model']          # table is sorted by RMSE
 v1, v2 = vs[('QRF script settings', bn)], vs[('QRF consistent codes', bn)]
-T_NEW = N_NEW = T_LOCO = N_LOCO = LOCO_CARD = None  # CLAIMS
+fl = lambda r, k: float(r[k])
+allq, allb = L[('QRF', 'All (pooled)')], L[(bn, 'All (pooled)')]
+conts = [c for (m, c) in L if m == 'QRF' and c != 'All (pooled)']
+qwin = sum(fl(L[('QRF', c)], 'RMSE') < fl(L[(bn, c)], 'RMSE') for c in conts)
+# the wording below is only true if these hold
+assert bn == 'XGBoost' and int(v1['seeds_better_RMSE']) == int(v2['seeds_better_RMSE']) == 10
+assert fl(best, 'MAE_mean') > fl(q, 'MAE_mean') > fl(gap[CODE], 'MAE_mean')
+assert fl(allq, 'RMSE') < fl(allb, 'RMSE') and fl(allq, 'R2_cor') < .5 * fl(gap[CODE], 'R2_cor_mean') and fl(allb, 'R2_cor') < .5 * fl(best, 'R2_cor_mean')
+T_NEW = 'XGBoost lowers the RMSE, but QRF keeps the lower MAE'
+N_NEW = ['We trained six more models on exactly the same ten splits, and tuned them only inside the training data.',
+         'XGBoost has the lowest RMSE and beats QRF on all ten splits, even after we fix the category codes in QRF.',
+         'On MAE it is the other way round: QRF is better, because it predicts the median, which suits MAE.',
+         'So no new model beats QRF on everything. QRF also gives P20 and P80, which these models do not give as trained here.']
+T_LOCO = 'Both models lose more than half their ' + R2 + ' on an unseen continent'
+N_LOCO = ['Here we hide one whole continent, train on the other six, and predict the hidden one.',
+          f"R-squared for QRF falls from {F(gap[CODE]['R2_cor_mean'],2)} on random splits to {F(allq['R2_cor'],2)}, and the advantage of XGBoost disappears.",
+          'Oceania is the hardest, and it also has the fewest samples.',
+          'For the maps this means that regions with few or no samples are much less certain than the test scores suggest.']
+LOCO_CARD = [('Meaning: ', 'accent2'), f"QRF RMSE is {F(allq['RMSE'],1)} here, against {F(gap[CODE]['RMSE_mean'],1)} on random splits. QRF has the lower RMSE on {qwin} of {len(conts)} continents. Maps are less certain where samples are few."]
 D.new(T_NEW, 'our reproduction, results/comparison_table.csv, results/new_models_vs_qrf.csv, results/gap_effects.csv.', N_NEW)
 D.picture('results/all_models_figure.png', .5, 1.15, w=7.5, alt='R2, RMSE and MAE of all models, mean and standard deviation over 10 seeds')
 rows = [['Model', R2, 'RMSE', 'MAE'], ['QRF, as in the script'] + vals(q), ['QRF, same codes'] + vals(gap[CODE])] + [[r['model']] + vals(r) for r in new]
@@ -179,7 +197,7 @@ for x, name, v in ((.5, 'QRF as in the script', v1), (6.83, 'QRF with same codes
     D.note_card(x, 5.55, 6.0, 1.1, [(f'{bn} vs {name}: ', 'accent2'), f"RMSE {S(v['d_RMSE'],2)} (lower on {v['seeds_better_RMSE']} of 10 splits), MAE {S(v['d_MAE'],2)} (lower on {v['seeds_better_MAE']} of 10)"])
 
 # ---- 14 leave one continent out
-D.new(T_LOCO, 'our reproduction, results/leave_one_continent_out.csv.', N_LOCO)
+D.new(T_LOCO, 'our reproduction, results/leave_one_continent_out.csv, results/gap_effects.csv.', N_LOCO)
 D.picture('results/leave_one_continent_out.png', .5, 1.2, w=6.2, alt='RMSE on each left-out continent for QRF and the best new model')
 cont = sorted({r['continent'] for r in loco if r['continent'] != 'All (pooled)'}, key=lambda c: -int(L[('QRF', c)]['n']))
 sn = {'Random forest (ranger)': 'RF'}.get(bn, bn)

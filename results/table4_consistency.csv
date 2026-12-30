@@ -1,0 +1,6 @@
+"model","R2","RMSE","implied_sd"
+"CART",0.54,18.2,26.8
+"MARS",0.55,18,26.8
+"Gradient boosted trees",0.67,15.3,26.6
+"QRF (script settings)",0.67,13.9,24.2
+"Our test sets (mean SD, 10 seeds)",,,23.8

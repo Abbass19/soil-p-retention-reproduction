@@ -1,0 +1,5 @@
+"model","paper_R2","paper_RMSE","paper_MAE"
+"CART",0.54,18.2,13.1
+"MARS",0.55,18,13.4
+"Gradient boosted trees",0.67,15.3,10.6
+"QRF (script settings)",0.67,13.9,8.8

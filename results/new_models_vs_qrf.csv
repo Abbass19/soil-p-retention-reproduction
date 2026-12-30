@@ -1,0 +1,13 @@
+"reference","model","d_R2_cor","d_RMSE","seeds_better_RMSE","d_MAE","seeds_better_MAE"
+"QRF script settings","XGBoost",0.0262,-0.6878,10,0.14,2
+"QRF consistent codes","XGBoost",0.0142,-0.3859,10,0.3391,0
+"QRF script settings","LightGBM",0.025,-0.661,10,0.1578,1
+"QRF consistent codes","LightGBM",0.013,-0.3591,9,0.3569,0
+"QRF script settings","Random forest (ranger)",0.0231,-0.5643,10,0.3563,1
+"QRF consistent codes","Random forest (ranger)",0.0111,-0.2624,9,0.5554,0
+"QRF script settings","Cubist",0.011,-0.3324,10,0.2831,1
+"QRF consistent codes","Cubist",-0.001,-0.0305,6,0.4822,0
+"QRF script settings","QRF tuned",0.011,-0.2756,8,-0.2251,9
+"QRF consistent codes","QRF tuned",-0.001,0.0264,5,-0.026,5
+"QRF script settings","SVM (RBF kernel)",-0.0343,0.6098,0,0.934,0
+"QRF consistent codes","SVM (RBF kernel)",-0.0463,0.9117,0,1.1331,0

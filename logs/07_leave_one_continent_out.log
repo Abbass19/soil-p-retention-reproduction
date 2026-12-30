@@ -1,0 +1,18 @@
+Best new model by mean RMSE: XGBoost 
+   model     continent    n   R2_cor  R2_sse RMSE  MAE
+     QRF  All (pooled) 5730 0.318900  0.3037 20.0 14.5
+ XGBoost  All (pooled) 5730 0.292656  0.2889 20.2 15.5
+     QRF        Africa 1668 0.362698  0.3290 13.1 10.4
+     QRF          Asia  811 0.292788  0.2502 17.7 14.0
+     QRF     Australia  541 0.335554  0.2963 18.1 12.0
+     QRF        Europe  285 0.227260  0.2088 23.9 19.2
+     QRF North America 1639 0.357190  0.2242 20.2 14.0
+     QRF       Oceania  219 0.000105 -0.3676 37.7 31.9
+     QRF South America  567 0.272682 -0.0957 27.5 21.6
+ XGBoost        Africa 1668 0.212252 -0.0953 16.7 13.8
+ XGBoost          Asia  811 0.232947  0.0997 19.4 16.2
+ XGBoost     Australia  541 0.309948  0.2886 18.2 12.2
+ XGBoost        Europe  285 0.200209  0.1531 24.7 20.5
+ XGBoost North America 1639 0.288575  0.2593 19.7 14.1
+ XGBoost       Oceania  219 0.028786 -0.0835 33.6 28.4
+ XGBoost South America  567 0.270309  0.1619 24.1 19.3

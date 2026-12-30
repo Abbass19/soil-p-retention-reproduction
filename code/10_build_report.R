@@ -66,7 +66,7 @@ H1("Reproduction results")
 H2("Comparison with Table 4 of the paper")
 ord <- c("CART", "MARS", "Gradient boosted trees", QRF, "QRF (nodesize 10)", "Random forest", "CART (cp 0.001)", "MARS (degree 2)", "Gradient boosted trees (500 trees, depth 6)")
 z <- tab[match(ord, tab$model), ]; na0 <- function(x, n) ifelse(is.na(x), "\u2013", f(x, n))
-P(sprintf("QRF agrees with the paper on all three metrics (Table 3, Figure 1). The paper's values are within one SD of our means. The other three models have clearly lower %s than in the paper when run with default settings. Larger settings bring CART to %s and boosted trees to %s in %s, close to the paper, but their RMSE is then lower than the published one.", r2, g(tab, "CART (cp 0.001)", "R2_cor_mean", 2), g(tab, "Gradient boosted trees (500 trees, depth 6)", "R2_cor_mean", 2), r2))
+P(sprintf("QRF agrees with the paper on all three metrics (Table 3, Figure 1). The paper's values are within one SD of our means. The other three models have a lower %s than in the paper when run with default settings. Larger settings bring CART to %s and boosted trees to %s in %s, close to the paper, but their RMSE is then lower than the published one.", r2, g(tab, "CART (cp 0.001)", "R2_cor_mean", 2), g(tab, "Gradient boosted trees (500 trees, depth 6)", "R2_cor_mean", 2), r2))
 TAB(data.frame(Model = sub("Gradient boosted trees", "Boosted trees", ord), a = na0(z$paper_R2, 2), b = pm(z, "R2_cor", 3), b2 = f(z$R2_sse_mean, 3), c = na0(z$paper_RMSE, 1), d = pm(z, "RMSE", 2), e = na0(z$paper_MAE, 1), f = pm(z, "MAE", 2)) |>
   setNames(c("Model", paste(r2, "paper"), paste(r2, "ours"), paste(r2, "ours, 1\u2212SSE/SST"), "RMSE paper", "RMSE ours", "MAE paper", "MAE ours")),
   "Paper values (test set) and our mean \u00b1 SD over 10 splits. The last three rows use larger settings that we chose.", c(1.55, .55, 1.0, .85, .55, .9, .5, .85), size = 8.5, hl = 4)
@@ -98,7 +98,14 @@ BL(c("Missing input files: neither input file of the script is published. One co
   sprintf("Repeated sites: on test samples from locations that do not occur in training, RMSE is %s instead of %s. The random split is therefore somewhat optimistic.", g(gap, "Test rows at new locations only", "RMSE_mean", 2), g(tab, QRF, "RMSE_mean", 2))), lead = TRUE)
 
 H1("New models")
-#NEWTEXT
+vb <- function(ref, col) vs[vs$reference == ref & vs$model == best, col]
+a <- lo[lo$model == "QRF" & lo$continent == "All (pooled)", ]; b <- lo[lo$model == best & lo$continent == "All (pooled)", ]
+# the wording below is only true if these hold
+stopifnot(best == "XGBoost", vb("QRF script settings", "seeds_better_RMSE") == 10, vb("QRF consistent codes", "seeds_better_RMSE") == 10,
+  vb("QRF script settings", "d_MAE") > 0, vb("QRF consistent codes", "d_MAE") > 0, a$RMSE < b$RMSE, abs(vs$d_RMSE[vs$model == "QRF tuned" & vs$reference == "QRF consistent codes"]) < 0.05)
+P(sprintf("%s has the lowest RMSE of all models (Table 5, Figure 4). It beats the script's QRF on all 10 splits, by %s percentage points on average. Part of this comes from the category codes: against QRF with the same codes in training and test data the difference is %s, still on all 10 splits. LightGBM is almost as good.",
+  best, f(-vb("QRF script settings", "d_RMSE"), 2), f(-vb("QRF consistent codes", "d_RMSE"), 2)))
+P(sprintf("For MAE the order is reversed. QRF with the same codes has an MAE of %s, against %s for %s, and is better on all 10 splits. QRF predicts the median, which suits MAE, while most of the other models are trained to minimise squared error. No new model is therefore better than QRF on every metric. Tuning QRF gives no gain over the default settings once the category codes are fixed.", g(gap, CODE, "MAE_mean", 2), g(tab, best, "MAE_mean", 2), best))
 z <- NEW; w <- vs[vs$reference == "QRF script settings", ]; w <- w[match(z$model, w$model), ]
 TAB(rbind(data.frame(a = "QRF, script settings", b = pm(q, "R2_cor", 3), b2 = f(q$R2_sse_mean, 3), c = pm(q, "RMSE", 2), d = pm(q, "MAE", 2), e = "\u2013", f = "\u2013"),
   data.frame(a = "QRF, same category codes", b = pm(gap[gap$model == CODE, ], "R2_cor", 3), b2 = g(gap, CODE, "R2_sse_mean", 3), c = pm(gap[gap$model == CODE, ], "RMSE", 2), d = pm(gap[gap$model == CODE, ], "MAE", 2), e = as.character(gap$seeds_lower_RMSE[gap$model == CODE]), f = "\u2013"),
@@ -106,8 +113,10 @@ TAB(rbind(data.frame(a = "QRF, script settings", b = pm(q, "R2_cor", 3), b2 = f(
   setNames(c("Model", r2, "1\u2212SSE/SST", "RMSE", "MAE", "Splits with lower RMSE", "Splits with lower MAE")),
   "New models and QRF on the same 10 splits (mean \u00b1 SD). The last two columns count splits, out of 10, on which the model beats the script's QRF.", c(1.75, 1.0, .8, .95, .85, .75, .7), size = 9, hl = 2 + which(z$model == best))
 FIG("all_models_figure.png", "All models on the same 10 splits. Dashed line: QRF with the script's settings.", 6.3, 3.55)
+doc <- body_add_break(doc)
 H2("Leave-one-continent-out test")
-#LOCOTEXT
+P(sprintf("Accuracy drops sharply when a whole continent is missing from training (Table 6, Figure 5). Over all left-out samples, QRF has an %s of %s and an RMSE of %s, against %s and %s on the random splits. %s loses its advantage: its RMSE is %s. Oceania, the continent with the fewest samples, is the hardest to predict. Scores from random splits therefore describe accuracy near existing samples, not in regions without samples.",
+  r2, f(a$R2_cor, 2), f(a$RMSE, 1), g(gap, CODE, "R2_cor_mean", 2), g(gap, CODE, "RMSE_mean", 1), best, f(b$RMSE, 1)))
 co <- unique(lo$continent[order(-lo$n * (lo$continent != "All (pooled)"))]); a <- lo[lo$model == "QRF", ]; b <- lo[lo$model == best, ]
 a <- a[match(co, a$continent), ]; b <- b[match(co, b$continent), ]; sh <- sub("Random forest \\(ranger\\)", "RF", best)
 TAB(data.frame(co, format(a$n, big.mark = ","), f(a$R2_cor, 2), f(a$RMSE, 1), f(a$MAE, 1), f(b$R2_cor, 2), f(b$RMSE, 1), f(b$MAE, 1)) |>
@@ -124,13 +133,15 @@ BL(c("The global maps and the 20th and 80th percentile predictions were not chec
   "Tuning grids were small to keep the run time short. The leave-one-continent-out test was run once per continent."))
 
 H1("Conclusion")
-#CONCL
+P(sprintf("The central modelling result of McDowell et al. (2026) can be reproduced from the published data. QRF reaches the published scores, the same five predictors lead, and the top-5 experiment gives the same loss in %s. The scores of the other three models are not reproduced, and without their settings the reason cannot be found.", r2))
+P(sprintf("Most differences between the paper and the script have little effect. The exception is the coding of text categories, which should be fixed before the script is reused. %s gives a lower RMSE than QRF on random splits, but not a lower MAE, and the gain does not carry over to unseen continents. QRF also provides quantiles, which the paper needs for its uncertainty maps, so it remains a reasonable choice. The published maps should be read with care in regions with few samples.", best))
 
 H1("References", num = FALSE)
 RF <- c("[1] R. W. McDowell, C. Doscher, A. Noble, L. Burkitt, P. S. Pavinato, \u201cA global dataset and map of soil phosphorus retention/sorption for assessing phosphorus use efficiency and loss to water,\u201d Scientific Data, vol. 13, article 1289, 2026. doi:10.1038/s41597-026-07410-0.",
   "[2] R. W. McDowell et al., Data for \u201cA global dataset and map of soil phosphorus retention/sorption\u201d, Figshare, item 28612607, version 1. doi:10.6084/m9.figshare.28612607.v1.",
   "[3] R Core Team, R: A Language and Environment for Statistical Computing. The software versions are listed in Table A1.")
 for (r in RF) P(r)
+doc <- body_add_break(doc)
 H1("Appendix: software versions", num = FALSE)
 use <- c(R = "Language", quantregForest = "QRF", randomForest = "Random forest", rpart = "CART", earth = "MARS", gbm = "Boosted trees", ranger = "Random forest (new)", xgboost = "XGBoost", lightgbm = "LightGBM",
   Cubist = "Cubist", kernlab = "SVM", rsample = "Data splits", caret = "Metrics in the script", Metrics = "Metrics in the script", ie2misc = "Metrics in the script", data.table = "File reading", readxl = "File reading", ggplot2 = "Figures", officer = "Report", flextable = "Report tables")

@@ -124,7 +124,7 @@ lo$continent <- factor(lo$continent, unique(lo$continent[order(lo$n)]))
 L <- unique(lo$model); lo$model <- factor(lo$model, L)
 save(ggplot(lo, aes(RMSE, continent, colour = model, shape = model)) + geom_point(size = 4, position = position_dodge(width = .5)) +
   scale_colour_manual(values = setNames(c(PAP, OUR), L)) + scale_shape_manual(values = setNames(c(18, 16), L)) +
-  labs(x = "RMSE on the left-out continent (percentage points)", y = NULL) + th, "leave_one_continent_out.png", 6.5, 4.4)
+  scale_x_continuous(breaks = scales::breaks_pretty(6)) + labs(x = "RMSE on the left-out continent (percentage points)", y = NULL) + th, "leave_one_continent_out.png", 6.5, 4.4)
 print(tab[c("model", "paper_R2", "R2_cor_mean", "R2_cor_sd", "R2_sse_mean", "RMSE_mean", "RMSE_sd", "MAE_mean", "MAE_sd")], row.names = FALSE, digits = 3)
 
 l <- renv::lockfile_read()

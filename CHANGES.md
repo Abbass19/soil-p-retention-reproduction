@@ -134,3 +134,18 @@ Splits: `rsample::initial_split(prop = 0.7, strata = CONTINENT)`, seeds 1-10 (`c
 - The extra predictor in the script is `LandUse`: it is the only one of the 27 that Fig. 3 does not list.
 - NDVI and EVI exist in `Final_Data_Fits.xlsx` (sheet Original_Data) as one component each (`NDVI_PCA`, `EVI_PCA`), complete for 5,704 of 5,730 rows.
 - A few test rows have a missing value in one tree when all tree values are read. `mean` needs `na.rm = TRUE`; the median in quantregForest already ignores them.
+
+## Part 2 - New models (our extensions, 2026-12-30)
+Scripts: `code/06_new_models.R`, `code/07_leave_one_continent_out.R`. Same 10 splits. Tuning: 5-fold CV inside the training rows.
+- Lowest RMSE: XGBoost, 13.09 (R2 0.697, MAE 8.67). It beats the script's QRF on RMSE on 10 of 10 splits (-0.69) and QRF with consistent category codes on 10 of 10 (-0.39).
+- Lowest MAE: QRF. Consistent codes 8.33, tuned 8.31. XGBoost has a lower MAE than the script's QRF on 2 of 10 splits.
+- Tuning QRF gives no gain over the defaults once the category codes are consistent.
+- The tuning grids were changed once after a trial on seeds 1-2, because CV had picked values at the edge of the grid. Test scores were visible in that trial but were not used for the choice.
+- Leave-one-continent-out (one run per continent), pooled: QRF R2 0.32, RMSE 20.0; XGBoost R2 0.29, RMSE 20.2.
+- Run time of the new models: about 20 minutes on 2 cores.
+- The row "Mean instead of median" in `results/runs/gaps.csv` was rerun on its own after the `na.rm` fix.
+
+## Part 3-4 - Slides and report (2026-12-30)
+- Source deck: `Papers/Soil_Phosphorus_Retention_Presentation_Edited_2.pptx`, not modified. Slides 1-5 of the extended deck are unchanged on screen. Speaker note 5 of slide 5 now introduces the reproduction part.
+- Old slide 6 is now the last slide. Changed: conclusion line, source line, speaker note 4, slide number.
+- Slides and report read their numbers from `results/`. The build stops if a result no longer supports the wording about the new models.
